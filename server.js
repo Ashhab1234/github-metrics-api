@@ -19,6 +19,10 @@ const githubAPI = axios.create({
 });
 
 // The main endpoint the frontend will call
+// A simple test route for the home page
+app.get('/', (req, res) => {
+    res.send('GitHub Metrics API is successfully running!');
+});
 app.get('/api/metrics/:username', async (req, res) => {
     try {
         const { username } = req.params;
