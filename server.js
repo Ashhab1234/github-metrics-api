@@ -1,4 +1,7 @@
 require('dotenv').config();
+const cors = require('cors');
+const app = express(); // or wherever you initialize your app
+app.use(cors()); // Add this line
 const express = require('express');
 const cors = require('cors');
 const axios = require('axios');
