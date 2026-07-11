@@ -1,11 +1,11 @@
 require('dotenv').config();
-const cors = require('cors');
-const app = express(); // or wherever you initialize your app
-app.use(cors()); // Add this line
 const express = require('express');
+const cors = require('cors');
 const axios = require('axios');
 
 const app = express();
+
+// Middleware
 app.use(cors()); // Allow frontend to connect
 app.use(express.json()); // Allow server to read JSON data
 
@@ -57,9 +57,7 @@ app.get('/api/metrics/:username', async (req, res) => {
     }
 });
 
-
-// Start the server
-const PORT = process.env.PORT || 3000;
+// Start the server (Bypassed by Vercel in production)
 if (process.env.NODE_ENV !== 'production') {
     const PORT = process.env.PORT || 3000;
     app.listen(PORT, () => {
